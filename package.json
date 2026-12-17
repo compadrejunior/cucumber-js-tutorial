@@ -4,11 +4,9 @@
   "description": "<p align=\"center\">\r   <a href=\"\" rel=\"noopener\">\r  <img height=\"200px\" width=\"200px\" src=\"cucumberjs.png\" alt=\"Project logo\"></a>\r </p>",
   "main": "index.js",
   "dependencies": {
+    "@cucumber/cucumber": "^13",
     "chai": "^4.2.0",
     "chai-as-promised": "^7.1.1",
-    "chromedriver": "^119.0.1",
-    "cucumber": "^6.0.7",
-    "edgedriver": "^5.3.8",
     "selenium-webdriver": "~4.40.0"
   },
   "devDependencies": {},
