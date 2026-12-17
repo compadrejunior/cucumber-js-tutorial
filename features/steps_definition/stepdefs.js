@@ -1,31 +1,24 @@
-const { Given, When, Then, Before } = require('cucumber');
+const { Given, When, Then } = require('cucumber');
 const webdriver = require('selenium-webdriver');
 const By = webdriver.By;
+const until = webdriver.until;
 const chai = require('chai');
 const chaiAsPromised = require('chai-as-promised');
 chai.use(chaiAsPromised);
 const expect = chai.expect;
-const until = webdriver.until;
-const Key = webdriver.Key;
 
-Given('que o usuário navegue até o site duckduckgo.com', function () {
-  return this.driver.get('https://duckduckgo.com');
-});
-When('o usuário clicar no campo de pesquisa', function () {
-  return this.driver.findElement(By.name('q')).click();
-});
-When('digitar o valor {string}', function (string) {
-  return this.driver.findElement(By.name('q')).sendKeys(string);
-});
-When('pressionar enter', function () {
-  return this.driver.findElement(By.name('q')).sendKeys(Key.ENTER);
+Given('que o usuário navegue até o site da Nimble Evolution', function () {
+  return this.driver.get('https://br.nimbleevolution.com/');
 });
 
-Then('o site da OAT deverá ser exibido na lista de resultados', async function () {
-  const resultLinks = By.css('a[data-testid="result-title-a"]');
-  await this.driver.wait(until.elementLocated(resultLinks), 15000);
-  const links = await this.driver.findElements(resultLinks);
-  const hrefs = await Promise.all(links.map((link) => link.getAttribute('href')));
-  const found = hrefs.some((href) => /oat/i.test(href || ''));
-  expect(found, 'no search result links to the OAT site').to.equal(true);
+When('o usuário acessar o link {string} do menu', async function (text) {
+  // The menu item lives in a hover dropdown, so read its href and open it directly.
+  const link = await this.driver.findElement(By.xpath(`//a[contains(normalize-space(.), "${text}")]`));
+  const href = await link.getAttribute('href');
+  await this.driver.get(href);
+});
+
+Then('o título da página deverá conter {string}', async function (text) {
+  await this.driver.wait(until.titleContains(text), 10000);
+  expect(await this.driver.getTitle()).to.contain(text);
 });
