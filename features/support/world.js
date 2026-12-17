@@ -2,7 +2,7 @@ const webdriver = require('selenium-webdriver');
 const By = webdriver.By;
 const until = webdriver.until;
 
-var { setWorldConstructor, setDefaultTimeout } = require('cucumber');
+var { setWorldConstructor, setDefaultTimeout } = require('@cucumber/cucumber');
 
 setDefaultTimeout(20 * 1000);
 
