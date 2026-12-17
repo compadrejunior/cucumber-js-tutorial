@@ -1,13 +1,11 @@
 # language: pt
-Funcionalidade: Pesquisar no DuckDuckGo
-  Para pode encontrar o resultado pesquisado
+Funcionalidade: Navegar no site da Nimble Evolution
+  Para poder encontrar informações sobre os produtos
   Como um usuário
-  Eu quero poder pesquisar por termos no site DuckDuckGo
+  Eu quero poder navegar pelo site da Nimble Evolution
 
-  Cenario: Pesquisar pelo site da OAT
-    Dado que o usuário navegue até o site duckduckgo.com
-    Quando o usuário clicar no campo de pesquisa
-    E digitar o valor "OAT Solutions"
-    E pressionar enter
-    Entao o site da OAT deverá ser exibido na lista de resultados
-
+  Cenario: Acessar a página do Precision Bridge
+    Dado que o usuário navegue até o site da Nimble Evolution
+    Entao o título da página deverá conter "Nimble Evolution"
+    Quando o usuário acessar o link "Precision Bridge" do menu
+    Entao o título da página deverá conter "Precision Bridge"
