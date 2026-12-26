@@ -10,6 +10,9 @@
     "selenium-webdriver": "~4.40.0"
   },
   "devDependencies": {},
+  "resolutions": {
+    "@cucumber/cucumber/semver": "7.8.6"
+  },
   "scripts": {
     "test": "cucumber-js"
   },
